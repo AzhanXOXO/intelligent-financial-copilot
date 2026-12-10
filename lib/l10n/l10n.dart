@@ -97,6 +97,9 @@ final serverTexts = [
   tx('This account uses Google sign-in. Tap Continue with Google.'),
   tx('Google sign-in is not set up correctly for this app.'),
   tx('Restart the app to use the new Google setup.'),
+  // Voice entry (assistant/parse.php, core/services/voice_input.dart).
+  tx('That did not sound like a transaction. Try something like “I spent 500 on food today”.'),
+  tx('Allow microphone access and make sure speech recognition is available on this phone.'),
   // Currency names and countries (models/account_currency.dart).
   tx('Pakistani Rupee'), tx('Pakistan'), tx('US Dollar'),
   tx('United States'), tx('British Pound'), tx('United Kingdom'),

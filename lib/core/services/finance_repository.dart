@@ -215,7 +215,63 @@ class FinanceRepository {
     return data['reply'] as String;
   }
 
+  /// Turns a spoken sentence into a transaction draft (nothing is saved).
+  Future<TransactionDraft> parseTransaction(
+    String text, {
+    required DateTime today,
+  }) async {
+    final data = await api.request(
+      'assistant/parse.php',
+      method: 'POST',
+      body: {
+        'text': text,
+        'today':
+            '${today.year.toString().padLeft(4, '0')}-'
+            '${today.month.toString().padLeft(2, '0')}-'
+            '${today.day.toString().padLeft(2, '0')}',
+      },
+      timeout: const Duration(seconds: 45),
+    ) as Map<String, dynamic>;
+    return TransactionDraft.fromJson(data);
+  }
+
   void dispose() => api.close();
+}
+
+/// What the server understood from a spoken sentence. Missing parts are null
+/// so the form leaves those fields for the user.
+class TransactionDraft {
+  const TransactionDraft({
+    required this.type,
+    this.amountCents,
+    this.category,
+    this.description = '',
+    required this.date,
+  });
+
+  factory TransactionDraft.fromJson(Map<String, dynamic> json) {
+    final amount = json['amount'];
+    final cents = amount is String
+        ? (RegExp(r'^\d{1,8}\.\d{2}$').hasMatch(amount)
+              ? int.parse(amount.replaceAll('.', ''))
+              : null)
+        : null;
+    return TransactionDraft(
+      type: json['type'] == 'income'
+          ? TransactionType.income
+          : TransactionType.expense,
+      amountCents: cents != null && cents > 0 ? cents : null,
+      category: json['category'] as String?,
+      description: (json['description'] as String?)?.trim() ?? '',
+      date: DateTime.tryParse(json['date'] as String? ?? '') ?? DateTime.now(),
+    );
+  }
+
+  final TransactionType type;
+  final int? amountCents;
+  final String? category;
+  final String description;
+  final DateTime date;
 }
 
 String decimalAmount(int cents) =>

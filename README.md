@@ -9,6 +9,7 @@ A university Mobile Application Development project connecting the existing anim
 - Income and expense tracking, monthly budgets per category, dashboard charts and a **Safe to spend today** card.
 - **Four languages**: English, Arabic, Urdu and Spanish, with a full right-to-left layout for Arabic and Urdu.
 - **Ask Copilot**: an AI money assistant (Google Gemini, free tier) that answers questions such as “How much can I spend each day?” from the user's own monthly totals, in the app's language.
+- **Voice entry**: on Add transaction, tap the microphone and say “aaj 450 rupay ka khana khaya” or “I paid 1500 for books yesterday”. Gemini turns the sentence into amount, type, category, description and date, the form is filled, and the user reviews and saves. Works in English, Urdu (also Roman Urdu), Arabic and Spanish.
 - **Continue with Google** on the sign-in and sign-up screens.
 - 14 account currencies, dark mode, HCI and accessibility improvements (see `hci/HCI_Audit.md`).
 
@@ -123,6 +124,7 @@ All API responses use `{ "success": true|false, "message": "...", "data": ... }`
 | `auth/google.php` | GET | Google Web client ID for the app (503 when not set up) |
 | `auth/google.php` | POST | `id_token` (and optional `currency_code`); verifies the Google token and returns user and token, creating or linking the account |
 | `assistant/index.php` | POST | `message`, `language`, optional `history`; returns the assistant's `reply` |
+| `assistant/parse.php` | POST | `text` (spoken sentence), `today` (phone date); returns a draft `type`, `amount`, `category`, `description`, `date`. Nothing is saved |
 
 Protected requests use `Authorization: Bearer TOKEN`. Transaction create/update fields: `type`, `category_id`, `amount` (decimal string), `description`, `transaction_date` (YYYY-MM-DD); update also requires `id`. Budget amount must be positive. The UI saves category budgets; the API additionally supports an overall monthly limit with `category_id: null`. An overall limit takes precedence over the sum of category limits.
 

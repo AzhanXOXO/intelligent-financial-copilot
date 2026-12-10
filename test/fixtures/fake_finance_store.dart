@@ -1,4 +1,5 @@
 // ignore_for_file: annotate_overrides, overridden_fields
+import 'package:intelligent_financial_copilot/core/services/finance_repository.dart';
 import 'package:intelligent_financial_copilot/state/finance_store.dart';
 
 import 'mock_finance_data.dart';
@@ -169,6 +170,28 @@ class FakeFinanceStore extends FinanceStore {
     }
     return assistantReply?.call(message) ??
         'Save 10% of income first. Answer ${assistantCalls.length}.';
+  }
+
+  /// Sentences sent for voice entry, and the draft to answer with.
+  final parsedSentences = <String>[];
+  TransactionDraft? nextDraft;
+  Object? parseError;
+
+  Future<TransactionDraft> parseTransaction(String text) async {
+    parsedSentences.add(text);
+    final error = parseError;
+    if (error != null) {
+      parseError = null;
+      throw error;
+    }
+    return nextDraft ??
+        TransactionDraft(
+          type: TransactionType.expense,
+          amountCents: 45000,
+          category: 'Food & dining',
+          description: 'Lunch',
+          date: _today,
+        );
   }
 
   Future<void> logout() async {

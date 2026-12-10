@@ -420,6 +420,23 @@ const Map<String, String> stringsUr = {
   'This account uses Google sign-in. Tap Continue with Google.': 'یہ اکاؤنٹ Google سائن اِن استعمال کرتا ہے۔ "Google کے ساتھ جاری رکھیں" پر ٹیپ کریں۔',
   'Google sign-in is not set up correctly for this app.':
       'اس ایپ کے لیے Google سائن اِن درست طریقے سے سیٹ اپ نہیں ہے۔',
+  'Say it instead': 'بول کر لکھیں',
+  'Try: “I spent 450 on lunch today”': 'مثلاً: ”آج دوپہر کے کھانے پر 450 روپے خرچ کیے“',
+  'Listening…': 'سن رہا ہے…',
+  'Understanding…': 'سمجھ رہا ہے…',
+  'Stop listening': 'سننا بند کریں',
+  'Speak a transaction': 'ٹرانزیکشن بول کر درج کریں',
+  'Speech language': 'بولنے کی زبان',
+  'Nothing was heard. Tap the microphone and speak.':
+      'کچھ سنائی نہیں دیا۔ مائیکروفون پر ٹیپ کر کے بولیں۔',
+  'Form filled. Check the details, then tap Save.':
+      'فارم بھر دیا گیا۔ تفصیل دیکھ لیں، پھر محفوظ کریں پر ٹیپ کریں۔',
+  'Could not hear that. Check the microphone and try again.':
+      'آواز سنائی نہیں دی۔ مائیکروفون چیک کر کے دوبارہ کوشش کریں۔',
+  'That did not sound like a transaction. Try something like “I spent 500 on food today”.':
+      'یہ کسی لین دین کی بات نہیں لگی۔ کچھ اس طرح کہیں: ”آج کھانے پر 500 روپے خرچ کیے“۔',
+  'Allow microphone access and make sure speech recognition is available on this phone.':
+      'مائیکروفون کی اجازت دیں اور یقینی بنائیں کہ اس فون پر آواز پہچاننے کی سہولت موجود ہے۔',
   'Restart the app to use the new Google setup.':
       'نیا Google سیٹ اپ استعمال کرنے کے لیے ایپ دوبارہ کھولیں۔',
 };

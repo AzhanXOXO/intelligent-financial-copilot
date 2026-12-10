@@ -100,20 +100,24 @@ PROMPT;
 
 /** Calls Gemini; returns the reply text or stops with a clear message. */
 function gemini_reply(string $system, array $history, string $message): string {
-    $config = assistant_config();
-    if ($config['key'] === '') respond(false, 'The assistant is not set up on the server yet.', null, 503);
-    if (!preg_match('/^[a-z0-9.\-]+$/', $config['model'])) respond(false, 'The assistant could not answer right now.', null, 500);
-
     $contents = [];
     foreach ($history as $turn) {
         $contents[] = ['role' => $turn['role'] === 'assistant' ? 'model' : 'user', 'parts' => [['text' => $turn['text']]]];
     }
     $contents[] = ['role' => 'user', 'parts' => [['text' => $message]]];
-    $payload = [
+    $text = gemini_generate([
         'systemInstruction' => ['parts' => [['text' => $system]]],
         'contents' => $contents,
         'generationConfig' => ['maxOutputTokens' => 700],
-    ];
+    ], $finish);
+    return $finish === 'MAX_TOKENS' ? $text.' …' : $text;
+}
+
+/** Sends one generateContent request; returns the answer text (and the finish reason). */
+function gemini_generate(array $payload, ?string &$finish = null): string {
+    $config = assistant_config();
+    if ($config['key'] === '') respond(false, 'The assistant is not set up on the server yet.', null, 503);
+    if (!preg_match('/^[a-z0-9.\-]+$/', $config['model'])) respond(false, 'The assistant could not answer right now.', null, 500);
 
     $curl = curl_init('https://generativelanguage.googleapis.com/v1beta/models/'.$config['model'].':generateContent');
     curl_setopt_array($curl, [
@@ -152,6 +156,77 @@ function gemini_reply(string $system, array $history, string $message): string {
     }
     $text = trim($text);
     if ($text === '') respond(false, 'The assistant could not answer that. Try asking in a different way.', null, 422);
-    if (($data['candidates'][0]['finishReason'] ?? '') === 'MAX_TOKENS') $text .= ' …';
+    $finish = (string)($data['candidates'][0]['finishReason'] ?? '');
     return $text;
+}
+
+/**
+ * Turns a spoken or typed sentence ("I spent 450 on lunch today") into a
+ * transaction draft. Only the sentence, today's date and the category names
+ * are sent to Gemini. The result is checked here before it goes back.
+ */
+function parse_transaction(string $sentence, string $today): array {
+    $categories = query('SELECT name,type FROM categories ORDER BY type,id')->fetchAll();
+    $byName = array_column($categories, 'type', 'name');
+    $expense = array_keys(array_filter($byName, fn($t) => $t === 'expense'));
+    $income = array_keys(array_filter($byName, fn($t) => $t === 'income'));
+
+    $system = "You turn one sentence about money into a single transaction for a personal finance app.\n"
+        ."The sentence may be in English, Urdu, Roman Urdu, Hindi, Arabic or Spanish, and may come from speech recognition, so expect small mistakes.\n"
+        ."Today is $today. Resolve words like today, yesterday, kal (usually yesterday in past tense) or 'last Monday' to a date on or before today.\n"
+        .'Expense categories: '.implode(', ', $expense).".\n"
+        .'Income categories: '.implode(', ', $income).".\n"
+        ."Rules:\n"
+        ."- type is expense when money was spent or paid, income when money was received.\n"
+        ."- amount is the number spoken (words like hazaar/thousand = 1000, sau = 100, lakh = 100000). Use 0 if there is no amount.\n"
+        ."- category must be one of the categories of that type; use Other or Other Income if none fits.\n"
+        ."- description is 2 to 6 words saying what it was for, in the language of the sentence. No amounts in it.\n"
+        ."- If the sentence is not about money at all, set is_transaction to false.";
+
+    $raw = gemini_generate([
+        'systemInstruction' => ['parts' => [['text' => $system]]],
+        'contents' => [['role' => 'user', 'parts' => [['text' => $sentence]]]],
+        'generationConfig' => [
+            'maxOutputTokens' => 300,
+            'responseMimeType' => 'application/json',
+            'responseSchema' => [
+                'type' => 'OBJECT',
+                'properties' => [
+                    'is_transaction' => ['type' => 'BOOLEAN'],
+                    'type' => ['type' => 'STRING', 'enum' => ['expense', 'income']],
+                    'amount' => ['type' => 'NUMBER'],
+                    'category' => ['type' => 'STRING', 'enum' => array_keys($byName)],
+                    'description' => ['type' => 'STRING'],
+                    'date' => ['type' => 'STRING', 'description' => 'YYYY-MM-DD'],
+                ],
+                'required' => ['is_transaction', 'type', 'amount', 'category', 'description', 'date'],
+            ],
+        ],
+    ]);
+
+    $draft = json_decode($raw, true);
+    if (!is_array($draft) || empty($draft['is_transaction'])) {
+        respond(false, 'That did not sound like a transaction. Try something like “I spent 500 on food today”.', null, 422);
+    }
+    $type = ($draft['type'] ?? '') === 'income' ? 'income' : 'expense';
+    $amount = is_numeric($draft['amount'] ?? null) ? round((float)$draft['amount'], 2) : 0.0;
+    if ($amount < 0 || $amount > 99999999.99) $amount = 0.0;
+    $category = (string)($draft['category'] ?? '');
+    if (($byName[$category] ?? null) !== $type) $category = $type === 'income' ? 'Other Income' : 'Other';
+    if (!isset($byName[$category])) $category = null;
+
+    $date = DateTimeImmutable::createFromFormat('!Y-m-d', (string)($draft['date'] ?? ''));
+    $todayDate = new DateTimeImmutable($today);
+    if (!$date || $date > $todayDate || $date < $todayDate->modify('-1 year')) $date = $todayDate;
+
+    $description = trim(preg_replace('/\s+/u', ' ', (string)($draft['description'] ?? '')));
+    if (mb_strlen($description) > 100) $description = mb_substr($description, 0, 100);
+
+    return [
+        'type' => $type,
+        'amount' => $amount > 0 ? number_format($amount, 2, '.', '') : null,
+        'category' => $category,
+        'description' => $description,
+        'date' => $date->format('Y-m-d'),
+    ];
 }

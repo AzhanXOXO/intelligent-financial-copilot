@@ -423,6 +423,23 @@ const Map<String, String> stringsEs = {
   'This account uses Google sign-in. Tap Continue with Google.': 'Esta cuenta usa el inicio de sesión con Google. Toca "Continuar con Google".',
   'Google sign-in is not set up correctly for this app.':
       'El inicio de sesión con Google no está bien configurado para esta app.',
+  'Say it instead': 'Dilo en voz alta',
+  'Try: “I spent 450 on lunch today”': 'Prueba: «Gasté 450 en el almuerzo hoy»',
+  'Listening…': 'Escuchando…',
+  'Understanding…': 'Interpretando…',
+  'Stop listening': 'Dejar de escuchar',
+  'Speak a transaction': 'Dictar un movimiento',
+  'Speech language': 'Idioma de voz',
+  'Nothing was heard. Tap the microphone and speak.':
+      'No se oyó nada. Toca el micrófono y habla.',
+  'Form filled. Check the details, then tap Save.':
+      'Formulario completado. Revisa los datos y toca Guardar.',
+  'Could not hear that. Check the microphone and try again.':
+      'No se pudo oír. Revisa el micrófono e inténtalo de nuevo.',
+  'That did not sound like a transaction. Try something like “I spent 500 on food today”.':
+      'Eso no parece un movimiento. Prueba algo como «Gasté 500 en comida hoy».',
+  'Allow microphone access and make sure speech recognition is available on this phone.':
+      'Permite el acceso al micrófono y comprueba que el reconocimiento de voz esté disponible en este teléfono.',
   'Restart the app to use the new Google setup.':
       'Reinicia la app para usar la nueva configuración de Google.',
 };

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/formatters.dart';
+import '../../core/services/finance_repository.dart';
+import '../../core/services/voice_input.dart';
+import 'voice_entry.dart';
 import '../../core/theme/app_theme.dart';
 import '../../models/finance_transaction.dart';
 import '../../shared/widgets/finance_widgets.dart';
@@ -15,9 +18,13 @@ class AddTransactionScreen extends StatefulWidget {
     super.key,
     required this.store,
     this.transaction,
+    this.listen,
   });
   final FinanceStore store;
   final FinanceTransaction? transaction;
+
+  /// Speech input; tests pass a fake. Defaults to the phone's recogniser.
+  final VoiceListener? listen;
   @override
   State<AddTransactionScreen> createState() => _AddTransactionScreenState();
 }
@@ -112,6 +119,28 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     }
   }
 
+  /// Fills the form with what was spoken. The user still reviews and saves.
+  void _applyDraft(TransactionDraft draft) {
+    final categories = draft.type == TransactionType.expense
+        ? widget.store.expenseCategories
+        : widget.store.incomeCategories;
+    setState(() {
+      _type = draft.type;
+      _category = categories.contains(draft.category) ? draft.category : null;
+      if (draft.amountCents != null) {
+        _amount.text = (draft.amountCents! / 100).toStringAsFixed(2);
+      }
+      if (draft.description.isNotEmpty) _description.text = draft.description;
+      final today = DateTime.now();
+      _date = draft.date.isAfter(today) ? today : draft.date;
+      _submitted = true;
+    });
+    // Point out anything the sentence did not include.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _form.currentState?.validate();
+    });
+  }
+
   Future<void> _selectDate() async {
     final selected = await showDatePicker(
       context: context,
@@ -140,6 +169,14 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                 : context.tr('A little update, a clearer picture'),
           ),
           const SizedBox(height: 20),
+          if (!_editing) ...[
+            VoiceEntryCard(
+              store: widget.store,
+              onDraft: _applyDraft,
+              listen: widget.listen ?? listenOnce,
+            ),
+            const SizedBox(height: 18),
+          ],
           Reveal(
             child: MotionSize(
               duration: Motion.duration(context, Motion.standard),

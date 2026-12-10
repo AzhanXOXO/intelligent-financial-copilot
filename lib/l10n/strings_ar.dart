@@ -411,6 +411,23 @@ const Map<String, String> stringsAr = {
   'This account uses Google sign-in. Tap Continue with Google.': 'هذا الحساب يستخدم تسجيل الدخول عبر Google. اضغط على "المتابعة باستخدام Google".',
   'Google sign-in is not set up correctly for this app.':
       'لم يتم إعداد تسجيل الدخول باستخدام Google بشكل صحيح لهذا التطبيق.',
+  'Say it instead': 'قلها بصوتك',
+  'Try: “I spent 450 on lunch today”': 'جرّب: «صرفت 450 على الغداء اليوم»',
+  'Listening…': 'جارٍ الاستماع…',
+  'Understanding…': 'جارٍ الفهم…',
+  'Stop listening': 'إيقاف الاستماع',
+  'Speak a transaction': 'سجّل معاملة بصوتك',
+  'Speech language': 'لغة الكلام',
+  'Nothing was heard. Tap the microphone and speak.':
+      'لم يُسمع شيء. اضغط على الميكروفون وتحدّث.',
+  'Form filled. Check the details, then tap Save.':
+      'تمت تعبئة النموذج. راجع التفاصيل ثم اضغط حفظ.',
+  'Could not hear that. Check the microphone and try again.':
+      'تعذّر سماع ذلك. تحقّق من الميكروفون وحاول مرة أخرى.',
+  'That did not sound like a transaction. Try something like “I spent 500 on food today”.':
+      'لا يبدو ذلك معاملة مالية. جرّب مثلًا: «صرفت 500 على الطعام اليوم».',
+  'Allow microphone access and make sure speech recognition is available on this phone.':
+      'اسمح بالوصول إلى الميكروفون وتأكد من توفر التعرّف على الكلام في هذا الهاتف.',
   'Restart the app to use the new Google setup.':
       'أعد تشغيل التطبيق لاستخدام إعداد Google الجديد.',
 };

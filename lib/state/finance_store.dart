@@ -276,6 +276,10 @@ class FinanceStore extends ChangeNotifier {
     List<Map<String, String>> history = const [],
   }) => repository.askAssistant(message, language: language, history: history);
 
+  /// Turns a spoken sentence into a draft for the add-transaction form.
+  Future<TransactionDraft> parseTransaction(String text) =>
+      repository.parseTransaction(text, today: DateTime.now());
+
   Future<void> removeTransaction(String id) =>
       _save(() => repository.deleteTransaction(id));
   void reset() {
