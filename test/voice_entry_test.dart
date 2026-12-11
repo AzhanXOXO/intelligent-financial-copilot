@@ -34,10 +34,8 @@ void main() {
     return store;
   }
 
-  String field(WidgetTester tester, String key) => tester
-      .widget<TextFormField>(find.byKey(ValueKey(key)))
-      .controller!
-      .text;
+  String field(WidgetTester tester, String key) =>
+      tester.widget<TextFormField>(find.byKey(ValueKey(key))).controller!.text;
 
   testWidgets('spoken income fills the form for review', (tester) async {
     String? locale;
@@ -110,10 +108,7 @@ void main() {
     tester,
   ) async {
     var heard = <String?>[null, 'what is the weather'];
-    final store = await open(
-      tester,
-      listen: (_, _) async => heard.removeAt(0),
-    );
+    final store = await open(tester, listen: (_, _) async => heard.removeAt(0));
     await tester.tap(find.byKey(const ValueKey('voice-mic')));
     await tester.pumpAndSettle();
     expect(

@@ -4,7 +4,9 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/currency_scope.dart';
+import '../core/services/notifications.dart';
 import '../features/assistant/assistant_screen.dart';
+import '../features/auth/verify_email_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/signup_screen.dart';
 import '../features/auth/splash_screen.dart';
@@ -16,20 +18,40 @@ import '../l10n/language_scope.dart';
 import 'app_shell.dart';
 
 class FinancialCopilotApp extends StatefulWidget {
-  const FinancialCopilotApp({super.key, this.store});
+  const FinancialCopilotApp({super.key, this.store, this.alerts});
   final FinanceStore? store;
+
+  /// Budget alerts and the daily reminder. Created automatically for the
+  /// real app; tests pass one with a fake notifier, or none.
+  final AlertCenter? alerts;
   @override
   State<FinancialCopilotApp> createState() => _FinancialCopilotAppState();
 }
 
 class _FinancialCopilotAppState extends State<FinancialCopilotApp> {
   late final _store = widget.store ?? FinanceStore();
+  late final AlertCenter? _alerts =
+      widget.alerts ??
+      (widget.store == null
+          ? AlertCenter(
+              notifier: LocalNotifier(),
+              settings: SecureSettingsStore(),
+              language: () => _language.value.code,
+            )
+          : null);
   final _navigator = GlobalKey<NavigatorState>();
   bool _wasAuthenticated = false;
   @override
   void initState() {
     super.initState();
     _store.addListener(_authChanged);
+    final alerts = _alerts;
+    if (alerts != null) {
+      alerts.onOpen = _openFromNotification;
+      _store.addListener(_checkBudgets);
+      _language.addListener(_alertLanguageChanged);
+      alerts.start().catchError((_) {});
+    }
     // Remember the user's light/dark choice between launches. Skipped when a
     // store is injected (tests), where no platform storage is available.
     if (widget.store == null) {
@@ -79,6 +101,31 @@ class _FinancialCopilotAppState extends State<FinancialCopilotApp> {
         .catchError((_) {});
   }
 
+  void _checkBudgets() {
+    // Runs after each load or save has finished.
+    if (!_store.loading && !_store.saving) {
+      _alerts?.checkBudgets(_store).catchError((_) {});
+    }
+  }
+
+  void _alertLanguageChanged() => _alerts?.languageChanged().catchError((_) {});
+
+  void _openFromNotification(String? payload) {
+    if (payload != AlertCenter.addPayload) return;
+    // Wait for the sign-in check at start-up before opening the form.
+    Future<void> open([int tries = 0]) async {
+      if (!mounted) return;
+      if (_store.authenticated && _navigator.currentState != null) {
+        _navigator.currentState!.pushNamed('/add-transaction');
+      } else if (tries < 20) {
+        await Future.delayed(const Duration(milliseconds: 500));
+        await open(tries + 1);
+      }
+    }
+
+    open();
+  }
+
   void _authChanged() {
     if (_wasAuthenticated && !_store.authenticated) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -98,6 +145,9 @@ class _FinancialCopilotAppState extends State<FinancialCopilotApp> {
   @override
   void dispose() {
     _store.removeListener(_authChanged);
+    _store.removeListener(_checkBudgets);
+    _language.removeListener(_alertLanguageChanged);
+    if (widget.alerts == null) _alerts?.dispose();
     _theme.removeListener(_saveTheme);
     if (widget.store == null) _store.dispose();
     _theme.dispose();
@@ -113,10 +163,17 @@ class _FinancialCopilotAppState extends State<FinancialCopilotApp> {
       navigatorKey: _navigator,
       builder: (context, child) => ListenableBuilder(
         listenable: _store,
-        builder: (_, _) => LanguageScope(
-          language: _language,
-          child: CurrencyScope(currency: _store.currency, child: child!),
-        ),
+        builder: (_, _) {
+          Widget scoped = LanguageScope(
+            language: _language,
+            child: CurrencyScope(currency: _store.currency, child: child!),
+          );
+          final alerts = _alerts;
+          if (alerts != null) {
+            scoped = AlertScope(alerts: alerts, child: scoped);
+          }
+          return scoped;
+        },
       ),
       title: 'Intelligent Financial Copilot',
       locale: _language.value.locale,
@@ -144,6 +201,10 @@ class _FinancialCopilotAppState extends State<FinancialCopilotApp> {
               ModalRoute.of(context)?.settings.arguments as FinanceTransaction?,
         ),
         '/assistant': (_) => AssistantScreen(store: _store),
+        '/verify-email': (context) => VerifyEmailScreen(
+          store: _store,
+          email: ModalRoute.of(context)?.settings.arguments as String? ?? '',
+        ),
       },
     ),
   );

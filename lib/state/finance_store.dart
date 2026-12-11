@@ -125,10 +125,20 @@ class FinanceStore extends ChangeNotifier {
     return true;
   }
 
+  /// Creates the account. Throws [VerificationRequired] when the server
+  /// emailed a code that must be entered first.
   Future<void> register(String name, String email, String password) async {
     _profile(await repository.authenticate(email, password, name: name));
     await refresh();
   }
+
+  /// Enters the 6-digit email code; signs in when it matches.
+  Future<void> verifyEmail(String email, String code) async {
+    _profile(await repository.verifyEmail(email, code));
+    await refresh();
+  }
+
+  Future<void> resendCode(String email) => repository.resendCode(email);
 
   Future<void> logout() async {
     if (saving) throw const ApiException('Please wait for the current save.');

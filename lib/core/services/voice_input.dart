@@ -6,8 +6,10 @@ import '../api/api_client.dart';
 
 /// Listens once and returns what was said (null if nothing was heard).
 /// [onWords] receives the words as they are recognised.
-typedef VoiceListener =
-    Future<String?> Function(String localeId, void Function(String) onWords);
+typedef VoiceListener = Future<String?> Function(
+  String localeId,
+  void Function(String) onWords,
+);
 
 final SpeechToText _speech = SpeechToText();
 bool _ready = false;
@@ -45,7 +47,9 @@ Future<String?> listenOnce(
       finish();
     } else if (!done.isCompleted) {
       done.completeError(
-        ApiException('Could not hear that. Check the microphone and try again.'),
+        ApiException(
+          'Could not hear that. Check the microphone and try again.',
+        ),
       );
     }
   };

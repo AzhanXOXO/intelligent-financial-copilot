@@ -10,7 +10,9 @@ import '../../state/finance_store.dart';
 import '../../models/account_currency.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/language_scope.dart';
+import '../../core/services/notifications.dart';
 import 'currency_picker.dart';
+import 'notification_settings.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
@@ -263,6 +265,10 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
       ),
+      if (AlertScope.maybeOf(context) case final alerts?) ...[
+        SectionHeading(context.tr('Notifications')),
+        Reveal(delay: 140, child: NotificationSettingsCard(alerts: alerts)),
+      ],
       SectionHeading(context.tr('About your copilot')),
       Reveal(
         delay: 180,

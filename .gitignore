@@ -63,3 +63,4 @@ app.*.map.json
 # Editors and local tools
 .vs/
 .claude/
+/backend/config/mail.php

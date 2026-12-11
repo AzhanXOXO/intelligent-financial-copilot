@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
  email VARCHAR(254) NOT NULL UNIQUE,
  password_hash VARCHAR(255) NULL,
  google_sub VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NULL UNIQUE,
+ email_verified TINYINT(1) NOT NULL DEFAULT 1,
  currency_code VARCHAR(3) NOT NULL DEFAULT 'PKR',
  country_code VARCHAR(2) NULL DEFAULT 'PK',
  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -74,3 +75,14 @@ INSERT INTO categories (name,type,icon) VALUES
  ('Salary','income','payments'),('Freelance','income','work'),('Business','income','business'),
  ('Gift','income','redeem'),('Other Income','income','payments')
 ON DUPLICATE KEY UPDATE icon=VALUES(icon);
+
+CREATE TABLE IF NOT EXISTS email_codes (
+ user_id INT UNSIGNED PRIMARY KEY,
+ code_hash VARCHAR(255) NOT NULL,
+ expires_at DATETIME NOT NULL,
+ attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+ sent_at DATETIME NOT NULL,
+ window_started_at DATETIME NOT NULL,
+ sends_in_window TINYINT UNSIGNED NOT NULL DEFAULT 1,
+ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

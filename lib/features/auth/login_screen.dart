@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/api/server_address.dart';
+import '../../core/services/finance_repository.dart';
 import '../../core/theme/app_theme.dart';
 import '../settings/server_settings_dialog.dart';
 import '../../shared/widgets/finance_widgets.dart';
@@ -39,6 +40,10 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       if (widget.store.authenticated) {
         Navigator.pushNamedAndRemoveUntil(context, '/home', (_) => false);
+      }
+    } on VerificationRequired catch (e) {
+      if (mounted) {
+        Navigator.pushNamed(context, '/verify-email', arguments: e.email);
       }
     } catch (e) {
       if (mounted) showAppMessage(context, e.toString());

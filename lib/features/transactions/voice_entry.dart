@@ -82,7 +82,11 @@ class _VoiceEntryCardState extends State<VoiceEntryCard> {
       if (mounted) _fail(context.tr(e.message));
     } catch (_) {
       if (mounted) {
-        _fail(context.tr('Could not hear that. Check the microphone and try again.'));
+        _fail(
+          context.tr(
+            'Could not hear that. Check the microphone and try again.',
+          ),
+        );
       }
     }
   }
@@ -195,14 +199,21 @@ class _VoiceEntryCardState extends State<VoiceEntryCard> {
                 setState(() => _speechLanguage = language),
             itemBuilder: (_) => [
               for (final language in AppLanguage.values)
-                PopupMenuItem(value: language, child: Text(language.nativeName)),
+                PopupMenuItem(
+                  value: language,
+                  child: Text(language.nativeName),
+                ),
             ],
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.translate_rounded, size: 16, color: context.accent),
+                  Icon(
+                    Icons.translate_rounded,
+                    size: 16,
+                    color: context.accent,
+                  ),
                   const SizedBox(width: 4),
                   Text(
                     _language.nativeName,

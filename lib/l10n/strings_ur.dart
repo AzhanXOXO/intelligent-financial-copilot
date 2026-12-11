@@ -421,7 +421,8 @@ const Map<String, String> stringsUr = {
   'Google sign-in is not set up correctly for this app.':
       'اس ایپ کے لیے Google سائن اِن درست طریقے سے سیٹ اپ نہیں ہے۔',
   'Say it instead': 'بول کر لکھیں',
-  'Try: “I spent 450 on lunch today”': 'مثلاً: ”آج دوپہر کے کھانے پر 450 روپے خرچ کیے“',
+  'Try: “I spent 450 on lunch today”':
+      'مثلاً: ”آج دوپہر کے کھانے پر 450 روپے خرچ کیے“',
   'Listening…': 'سن رہا ہے…',
   'Understanding…': 'سمجھ رہا ہے…',
   'Stop listening': 'سننا بند کریں',
@@ -433,10 +434,54 @@ const Map<String, String> stringsUr = {
       'فارم بھر دیا گیا۔ تفصیل دیکھ لیں، پھر محفوظ کریں پر ٹیپ کریں۔',
   'Could not hear that. Check the microphone and try again.':
       'آواز سنائی نہیں دی۔ مائیکروفون چیک کر کے دوبارہ کوشش کریں۔',
-  'That did not sound like a transaction. Try something like “I spent 500 on food today”.':
-      'یہ کسی لین دین کی بات نہیں لگی۔ کچھ اس طرح کہیں: ”آج کھانے پر 500 روپے خرچ کیے“۔',
-  'Allow microphone access and make sure speech recognition is available on this phone.':
-      'مائیکروفون کی اجازت دیں اور یقینی بنائیں کہ اس فون پر آواز پہچاننے کی سہولت موجود ہے۔',
+  'That did not sound like a transaction. Try something like “I spent 500 on food today”.': 'یہ کسی لین دین کی بات نہیں لگی۔ کچھ اس طرح کہیں: ”آج کھانے پر 500 روپے خرچ کیے“۔',
+  'Allow microphone access and make sure speech recognition is available on this phone.': 'مائیکروفون کی اجازت دیں اور یقینی بنائیں کہ اس فون پر آواز پہچاننے کی سہولت موجود ہے۔',
+  'Check your email': 'اپنی ای میل دیکھیں',
+  'We sent a 6-digit code to {email}.':
+      'ہم نے {email} پر 6 ہندسوں کا کوڈ بھیجا ہے۔',
+  'Verification code': 'تصدیقی کوڈ',
+  'The code expires in 10 minutes. Check Spam if you do not see it.':
+      'کوڈ 10 منٹ میں ختم ہو جائے گا۔ نظر نہ آئے تو اسپام فولڈر دیکھیں۔',
+  'Checking…': 'جانچ ہو رہی ہے…',
+  'Verify email': 'ای میل کی تصدیق کریں',
+  'Resend code in {seconds}s': '{seconds} سیکنڈ بعد دوبارہ کوڈ بھیجیں',
+  'Resend code': 'کوڈ دوبارہ بھیجیں',
+  'Wrong email? Go back': 'ای میل غلط ہے؟ واپس جائیں',
+  'A new code is on its way.': 'نیا کوڈ بھیج دیا گیا ہے۔',
+  'Enter the 6-digit code.': '6 ہندسوں کا کوڈ درج کریں۔',
+  'That code is not correct.': 'یہ کوڈ درست نہیں ہے۔',
+  'This email is already verified. Please log in.':
+      'یہ ای میل پہلے ہی تصدیق شدہ ہے۔ براہِ کرم لاگ اِن کریں۔',
+  'This code has expired. Tap Resend code.':
+      'اس کوڈ کی مدت ختم ہو گئی۔ کوڈ دوبارہ بھیجیں پر ٹیپ کریں۔',
+  'Too many wrong codes. Tap Resend code for a new one.':
+      'بہت زیادہ غلط کوڈ۔ نیا کوڈ لینے کے لیے کوڈ دوبارہ بھیجیں پر ٹیپ کریں۔',
+  'Please wait a minute before asking for another code.':
+      'نیا کوڈ مانگنے سے پہلے ایک منٹ انتظار کریں۔',
+  'Too many codes were requested. Try again in an hour.':
+      'بہت زیادہ کوڈ مانگے گئے۔ ایک گھنٹے بعد کوشش کریں۔',
+  'The verification email could not be sent. Please try again.':
+      'تصدیقی ای میل نہیں بھیجی جا سکی۔ دوبارہ کوشش کریں۔',
+  'Notifications': 'اطلاعات',
+  'Budget alerts': 'بجٹ الرٹس',
+  'When a budget reaches 80% and when it is used up':
+      'جب بجٹ 80% تک پہنچے اور جب پورا خرچ ہو جائے',
+  'Daily reminder': 'روزانہ یاد دہانی',
+  'A nudge to record what you spent today': 'آج کا خرچ لکھنے کی یاد دہانی',
+  'Reminder time': 'یاد دہانی کا وقت',
+  'Notifications are turned off for this app. Allow them in the phone settings.':
+      'اس ایپ کی اطلاعات بند ہیں۔ فون کی سیٹنگز میں اجازت دیں۔',
+  'Did you spend anything today?': 'کیا آج آپ نے کچھ خرچ کیا؟',
+  'Tap to add it now. A few seconds keeps your budget accurate.':
+      'ابھی درج کرنے کے لیے ٹیپ کریں۔ چند سیکنڈ آپ کا بجٹ درست رکھتے ہیں۔',
+  'Monthly budget': 'ماہانہ بجٹ',
+  'Over budget: {category}': 'بجٹ سے زیادہ: {category}',
+  '{percent}% of {category} budget used':
+      '{category} کا {percent}% بجٹ استعمال ہو گیا',
+  'You have spent {spent} of your {limit} limit this month.':
+      'اس مہینے آپ {limit} کی حد میں سے {spent} خرچ کر چکے ہیں۔',
+  '{spent} of {limit} spent. Slow down to stay within budget.':
+      '{limit} میں سے {spent} خرچ ہو گئے۔ بجٹ میں رہنے کے لیے خرچ کم کریں۔',
   'Restart the app to use the new Google setup.':
       'نیا Google سیٹ اپ استعمال کرنے کے لیے ایپ دوبارہ کھولیں۔',
 };

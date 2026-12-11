@@ -26,8 +26,10 @@ if ($row) {
     if ($row['google_sub'] !== null && $row['google_sub'] !== $sub) {
         respond(false, 'This email is linked to a different Google account.', null, 409);
     }
-    // Google has verified the email, so link it to the existing account.
-    query('UPDATE users SET google_sub=? WHERE id=?', [$sub, $row['id']]);
+    // Google has verified the email, so link it to the existing account
+    // (this also verifies an account that never entered its email code).
+    query('UPDATE users SET google_sub=?, email_verified=1 WHERE id=?', [$sub, $row['id']]);
+    query('DELETE FROM email_codes WHERE user_id=?', [$row['id']]);
     respond(true, 'Logged in', session($row));
 }
 

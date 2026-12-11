@@ -76,15 +76,52 @@ class FinanceRepository {
     String password, {
     String? name,
   }) async {
-    final data = await api.request(
-      'auth/${name == null ? 'login' : 'register'}.php',
-      method: 'POST',
-      body: {
-        'email': email.trim().toLowerCase(),
-        'password': password,
-        if (name != null) 'full_name': name.trim(),
-      },
-    ) as Map<String, dynamic>;
+    final address = email.trim().toLowerCase();
+    final Map<String, dynamic> data;
+    try {
+      data = await api.request(
+        'auth/${name == null ? 'login' : 'register'}.php',
+        method: 'POST',
+        body: {
+          'email': address,
+          'password': password,
+          if (name != null) 'full_name': name.trim(),
+        },
+      ) as Map<String, dynamic>;
+    } on ApiException catch (e) {
+      // The right password, but the email code was never entered.
+      if (name == null && e.status == 403) {
+        throw VerificationRequired(address, e.message);
+      }
+      rethrow;
+    }
+    if (data['verification_required'] == true) {
+      throw VerificationRequired(
+        data['email'] as String? ?? address,
+        'We sent a 6-digit code to your email.',
+      );
+    }
+    return _signIn(data);
+  }
+
+  /// Checks the 6-digit code from the email and signs in.
+  Future<Map<String, dynamic>> verifyEmail(String email, String code) async =>
+      _signIn(
+        await api.request(
+          'auth/verify_email.php',
+          method: 'POST',
+          body: {'email': email, 'code': code},
+        ) as Map<String, dynamic>,
+      );
+
+  /// Emails a new code (the server waits a minute between emails).
+  Future<void> resendCode(String email) => api.request(
+    'auth/resend_code.php',
+    method: 'POST',
+    body: {'email': email},
+  );
+
+  Future<Map<String, dynamic>> _signIn(Map<String, dynamic> data) async {
     final token = data['token'] as String;
     await vault.write(token);
     api.token = token;
@@ -236,6 +273,15 @@ class FinanceRepository {
   }
 
   void dispose() => api.close();
+}
+
+/// Thrown when an account must enter the code sent to [email] first.
+class VerificationRequired implements Exception {
+  const VerificationRequired(this.email, this.message);
+  final String email;
+  final String message;
+  @override
+  String toString() => message;
 }
 
 /// What the server understood from a spoken sentence. Missing parts are null

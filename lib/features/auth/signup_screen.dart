@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/services/finance_repository.dart';
 import '../../core/theme/app_theme.dart';
 import '../../state/finance_store.dart';
 import '../../shared/widgets/finance_widgets.dart';
@@ -37,6 +38,10 @@ class _SignupScreenState extends State<SignupScreen> {
       await widget.store.register(_name.text, _email.text, _password.text);
       if (mounted && widget.store.authenticated) {
         Navigator.pushNamedAndRemoveUntil(context, '/home', (_) => false);
+      }
+    } on VerificationRequired catch (e) {
+      if (mounted) {
+        Navigator.pushNamed(context, '/verify-email', arguments: e.email);
       }
     } catch (e) {
       if (mounted) showAppMessage(context, e.toString());

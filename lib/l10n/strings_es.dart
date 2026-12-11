@@ -436,10 +436,52 @@ const Map<String, String> stringsEs = {
       'Formulario completado. Revisa los datos y toca Guardar.',
   'Could not hear that. Check the microphone and try again.':
       'No se pudo oír. Revisa el micrófono e inténtalo de nuevo.',
-  'That did not sound like a transaction. Try something like “I spent 500 on food today”.':
-      'Eso no parece un movimiento. Prueba algo como «Gasté 500 en comida hoy».',
-  'Allow microphone access and make sure speech recognition is available on this phone.':
-      'Permite el acceso al micrófono y comprueba que el reconocimiento de voz esté disponible en este teléfono.',
+  'That did not sound like a transaction. Try something like “I spent 500 on food today”.': 'Eso no parece un movimiento. Prueba algo como «Gasté 500 en comida hoy».',
+  'Allow microphone access and make sure speech recognition is available on this phone.': 'Permite el acceso al micrófono y comprueba que el reconocimiento de voz esté disponible en este teléfono.',
+  'Check your email': 'Revisa tu correo',
+  'We sent a 6-digit code to {email}.':
+      'Enviamos un código de 6 dígitos a {email}.',
+  'Verification code': 'Código de verificación',
+  'The code expires in 10 minutes. Check Spam if you do not see it.':
+      'El código caduca en 10 minutos. Revisa Spam si no lo ves.',
+  'Checking…': 'Comprobando…',
+  'Verify email': 'Verificar correo',
+  'Resend code in {seconds}s': 'Reenviar código en {seconds} s',
+  'Resend code': 'Reenviar código',
+  'Wrong email? Go back': '¿Correo incorrecto? Volver',
+  'A new code is on its way.': 'Un código nuevo va en camino.',
+  'Enter the 6-digit code.': 'Introduce el código de 6 dígitos.',
+  'That code is not correct.': 'Ese código no es correcto.',
+  'This email is already verified. Please log in.':
+      'Este correo ya está verificado. Inicia sesión.',
+  'This code has expired. Tap Resend code.':
+      'Este código ha caducado. Toca Reenviar código.',
+  'Too many wrong codes. Tap Resend code for a new one.': 'Demasiados códigos incorrectos. Toca Reenviar código para obtener uno nuevo.',
+  'Please wait a minute before asking for another code.':
+      'Espera un minuto antes de pedir otro código.',
+  'Too many codes were requested. Try again in an hour.':
+      'Se pidieron demasiados códigos. Inténtalo dentro de una hora.',
+  'The verification email could not be sent. Please try again.':
+      'No se pudo enviar el correo de verificación. Inténtalo de nuevo.',
+  'Notifications': 'Notificaciones',
+  'Budget alerts': 'Alertas de presupuesto',
+  'When a budget reaches 80% and when it is used up':
+      'Cuando un presupuesto llega al 80% y cuando se agota',
+  'Daily reminder': 'Recordatorio diario',
+  'A nudge to record what you spent today':
+      'Un aviso para anotar lo que gastaste hoy',
+  'Reminder time': 'Hora del recordatorio',
+  'Notifications are turned off for this app. Allow them in the phone settings.': 'Las notificaciones están desactivadas para esta app. Actívalas en los ajustes del teléfono.',
+  'Did you spend anything today?': '¿Gastaste algo hoy?',
+  'Tap to add it now. A few seconds keeps your budget accurate.': 'Toca para añadirlo ahora. Unos segundos mantienen tu presupuesto al día.',
+  'Monthly budget': 'Presupuesto mensual',
+  'Over budget: {category}': 'Presupuesto superado: {category}',
+  '{percent}% of {category} budget used':
+      'Usado el {percent}% del presupuesto de {category}',
+  'You have spent {spent} of your {limit} limit this month.':
+      'Has gastado {spent} de tu límite de {limit} este mes.',
+  '{spent} of {limit} spent. Slow down to stay within budget.':
+      'Gastado {spent} de {limit}. Modera el gasto para no pasarte.',
   'Restart the app to use the new Google setup.':
       'Reinicia la app para usar la nueva configuración de Google.',
 };

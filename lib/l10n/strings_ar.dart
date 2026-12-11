@@ -426,8 +426,52 @@ const Map<String, String> stringsAr = {
       'تعذّر سماع ذلك. تحقّق من الميكروفون وحاول مرة أخرى.',
   'That did not sound like a transaction. Try something like “I spent 500 on food today”.':
       'لا يبدو ذلك معاملة مالية. جرّب مثلًا: «صرفت 500 على الطعام اليوم».',
-  'Allow microphone access and make sure speech recognition is available on this phone.':
-      'اسمح بالوصول إلى الميكروفون وتأكد من توفر التعرّف على الكلام في هذا الهاتف.',
+  'Allow microphone access and make sure speech recognition is available on this phone.': 'اسمح بالوصول إلى الميكروفون وتأكد من توفر التعرّف على الكلام في هذا الهاتف.',
+  'Check your email': 'تحقق من بريدك الإلكتروني',
+  'We sent a 6-digit code to {email}.': 'أرسلنا رمزًا من 6 أرقام إلى {email}.',
+  'Verification code': 'رمز التحقق',
+  'The code expires in 10 minutes. Check Spam if you do not see it.':
+      'تنتهي صلاحية الرمز خلال 10 دقائق. تحقق من البريد العشوائي إن لم تجده.',
+  'Checking…': 'جارٍ التحقق…',
+  'Verify email': 'تأكيد البريد الإلكتروني',
+  'Resend code in {seconds}s': 'إعادة إرسال الرمز بعد {seconds} ث',
+  'Resend code': 'إعادة إرسال الرمز',
+  'Wrong email? Go back': 'بريد خاطئ؟ عُد للخلف',
+  'A new code is on its way.': 'رمز جديد في الطريق إليك.',
+  'Enter the 6-digit code.': 'أدخل الرمز المكوّن من 6 أرقام.',
+  'That code is not correct.': 'هذا الرمز غير صحيح.',
+  'This email is already verified. Please log in.':
+      'هذا البريد مؤكَّد بالفعل. يرجى تسجيل الدخول.',
+  'This code has expired. Tap Resend code.':
+      'انتهت صلاحية هذا الرمز. اضغط إعادة إرسال الرمز.',
+  'Too many wrong codes. Tap Resend code for a new one.':
+      'رموز خاطئة كثيرة. اضغط إعادة إرسال الرمز للحصول على رمز جديد.',
+  'Please wait a minute before asking for another code.':
+      'يرجى الانتظار دقيقة قبل طلب رمز آخر.',
+  'Too many codes were requested. Try again in an hour.':
+      'طُلبت رموز كثيرة. حاول مرة أخرى بعد ساعة.',
+  'The verification email could not be sent. Please try again.':
+      'تعذّر إرسال بريد التحقق. حاول مرة أخرى.',
+  'Notifications': 'الإشعارات',
+  'Budget alerts': 'تنبيهات الميزانية',
+  'When a budget reaches 80% and when it is used up':
+      'عند بلوغ الميزانية 80% وعند نفادها',
+  'Daily reminder': 'تذكير يومي',
+  'A nudge to record what you spent today': 'تذكير بتسجيل ما أنفقته اليوم',
+  'Reminder time': 'وقت التذكير',
+  'Notifications are turned off for this app. Allow them in the phone settings.':
+      'الإشعارات متوقفة لهذا التطبيق. اسمح بها من إعدادات الهاتف.',
+  'Did you spend anything today?': 'هل أنفقت شيئًا اليوم؟',
+  'Tap to add it now. A few seconds keeps your budget accurate.':
+      'اضغط لإضافته الآن. ثوانٍ قليلة تُبقي ميزانيتك دقيقة.',
+  'Monthly budget': 'الميزانية الشهرية',
+  'Over budget: {category}': 'تجاوز الميزانية: {category}',
+  '{percent}% of {category} budget used':
+      'استُخدم {percent}% من ميزانية {category}',
+  'You have spent {spent} of your {limit} limit this month.':
+      'أنفقت {spent} من حدّك البالغ {limit} هذا الشهر.',
+  '{spent} of {limit} spent. Slow down to stay within budget.':
+      'أُنفق {spent} من {limit}. خفّف الإنفاق لتبقى ضمن الميزانية.',
   'Restart the app to use the new Google setup.':
       'أعد تشغيل التطبيق لاستخدام إعداد Google الجديد.',
 };
