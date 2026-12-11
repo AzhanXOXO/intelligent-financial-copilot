@@ -11,20 +11,23 @@ A university Mobile Application Development project connecting the existing anim
 - **Ask Copilot**: an AI money assistant (Google Gemini, free tier) that answers questions such as “How much can I spend each day?” from the user's own monthly totals, in the app's language.
 - **Voice entry**: on Add transaction, tap the microphone and say “aaj 450 rupay ka khana khaya” or “I paid 1500 for books yesterday”. Gemini turns the sentence into amount, type, category, description and date, the form is filled, and the user reviews and saves. Works in English, Urdu (also Roman Urdu), Arabic and Spanish.
 - **Continue with Google** on the sign-in and sign-up screens.
+- **Email verification (OTP)**: after sign up a 6-digit code is emailed (Gmail SMTP); the account opens only after the code is entered. Codes last 10 minutes, allow 5 tries, and can be resent once a minute (5 per hour). Accounts that existed before, and Google accounts, count as verified.
+- **Notification alerts**: a phone notification when a category budget or the monthly budget reaches 80% and when it is used up (once per month each), plus an optional daily reminder at a chosen time to record spending. Settings are in Profile → Notifications.
 - 14 account currencies, dark mode, HCI and accessibility improvements (see `hci/HCI_Audit.md`).
 
 Full project documentation (architecture, screenshots, HCI evaluation, style guide, testing, setup): `docs/Project_Documentation.docx`. Presentation: `docs/Project_Presentation.pptx`.
 
-### Optional services: AI assistant and Google sign-in
+### Optional services: AI assistant, Google sign-in and email codes
 
 Secrets stay on the server and are **not** in this repository (they are listed in `.gitignore`):
 
 | Feature | Server file (copy from the `.example.php`) | What to put in it |
 | --- | --- | --- |
 | Ask Copilot | `backend/config/ai.php` | A free Gemini API key from aistudio.google.com/apikey |
+| Email verification (OTP) | `backend/config/mail.php` | A Gmail address and its 16-letter **App password** (Google account → Security → 2-Step Verification → App passwords). Without this file new accounts are verified at once |
 | Continue with Google | `backend/config/google.php` | The **Web application** OAuth client ID from Google Cloud. An Android OAuth client with package `com.example.intelligent_financial_copilot` and the signing key's SHA-1 must exist in the same project |
 
-Run `backend/migrations/002_google_sign_in.sql` (or `setup.php`) on an existing database before using Google sign-in. Only monthly totals per category are sent to Gemini, never names, emails or transaction descriptions.
+Run `backend/migrations/002_google_sign_in.sql` and `003_email_verification.sql` (or `setup.php`) on an existing database. Only monthly totals per category are sent to Gemini, never names, emails or transaction descriptions.
 
 ## Architecture
 
@@ -124,6 +127,8 @@ All API responses use `{ "success": true|false, "message": "...", "data": ... }`
 | `auth/google.php` | GET | Google Web client ID for the app (503 when not set up) |
 | `auth/google.php` | POST | `id_token` (and optional `currency_code`); verifies the Google token and returns user and token, creating or linking the account |
 | `assistant/index.php` | POST | `message`, `language`, optional `history`; returns the assistant's `reply` |
+| `auth/verify_email.php` | POST | `email`, `code` (6 digits); returns a session when the code matches |
+| `auth/resend_code.php` | POST | `email`; emails a new code to an unverified account |
 | `assistant/parse.php` | POST | `text` (spoken sentence), `today` (phone date); returns a draft `type`, `amount`, `category`, `description`, `date`. Nothing is saved |
 
 Protected requests use `Authorization: Bearer TOKEN`. Transaction create/update fields: `type`, `category_id`, `amount` (decimal string), `description`, `transaction_date` (YYYY-MM-DD); update also requires `id`. Budget amount must be positive. The UI saves category budgets; the API additionally supports an overall monthly limit with `category_id: null`. An overall limit takes precedence over the sum of category limits.
