@@ -51,6 +51,98 @@ Database: `intelligent_financial_copilot`.
 
 Current physical-device API (verified 15 October 2026): `http://10.206.12.68/intelligent_financial_copilot_api/`.
 
+## Diagrams
+
+All diagrams are in [`docs/diagrams`](docs/diagrams) as PNG and SVG, and in the project report.
+
+| Diagram | File |
+| --- | --- |
+| Use cases | [02_use_cases.png](docs/diagrams/02_use_cases.png) |
+| System architecture | [01_architecture.png](docs/diagrams/01_architecture.png) |
+| Database ERD | [03_database_erd.png](docs/diagrams/03_database_erd.png) |
+| Class diagram | [11_class_diagram.png](docs/diagrams/11_class_diagram.png) |
+| Screen navigation | [09_navigation.png](docs/diagrams/09_navigation.png) |
+| Saving a transaction | [04_add_transaction_sequence.png](docs/diagrams/04_add_transaction_sequence.png) |
+| Email verification (OTP) | [05_email_otp_sequence.png](docs/diagrams/05_email_otp_sequence.png) |
+| Ask Copilot (Gemini) | [06_ai_assistant_sequence.png](docs/diagrams/06_ai_assistant_sequence.png) |
+| Voice entry | [07_voice_entry_sequence.png](docs/diagrams/07_voice_entry_sequence.png) |
+| Google sign-in | [08_google_sign_in_sequence.png](docs/diagrams/08_google_sign_in_sequence.png) |
+| Budget alerts and reminder | [10_notification_flow.png](docs/diagrams/10_notification_flow.png) |
+
+![Database ERD](docs/diagrams/03_database_erd.png)
+
+```mermaid
+erDiagram
+  users ||--o| email_codes : "has code"
+  users ||--o{ user_sessions : "signs in"
+  users ||--o{ transactions : records
+  users ||--o{ budgets : plans
+  categories ||--o{ transactions : classifies
+  categories |o--o{ budgets : limits
+  users {
+    int id PK
+    varchar full_name
+    varchar email UK
+    varchar password_hash "null for Google-only"
+    varchar google_sub UK
+    tinyint email_verified
+    varchar currency_code
+  }
+  email_codes {
+    int user_id PK,FK
+    varchar code_hash
+    datetime expires_at
+    tinyint attempts
+  }
+  user_sessions {
+    bigint id PK
+    int user_id FK
+    char token_hash UK
+    datetime expires_at
+  }
+  transactions {
+    int id PK
+    int user_id FK
+    int category_id FK
+    enum type
+    decimal amount
+    date transaction_date
+  }
+  budgets {
+    int id PK
+    int user_id FK
+    int category_id FK "null = overall"
+    decimal amount
+    tinyint month
+    smallint year
+  }
+  categories {
+    int id PK
+    varchar name
+    enum type
+    varchar icon
+  }
+```
+
+```mermaid
+sequenceDiagram
+  actor U as User
+  participant A as Flutter app
+  participant S as PHP API
+  participant D as MariaDB
+  participant G as Gmail SMTP
+  U->>A: Sign up
+  A->>S: POST auth/register.php
+  S->>D: user (email_verified = 0) + hashed 6-digit code
+  S->>G: send code
+  S-->>A: 202 verification_required
+  G-->>U: email with code
+  U->>A: type code
+  A->>S: POST auth/verify_email.php
+  S->>D: check hash, expiry, attempts
+  S-->>A: 200 session token (or 400 / 410 / 429)
+```
+
 ## Start the backend
 
 1. Open `D:\XAMPP\xampp-control.exe`; start Apache and MySQL (MariaDB).
